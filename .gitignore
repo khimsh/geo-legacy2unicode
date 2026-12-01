@@ -1,6 +1,10 @@
 # Real documents used for testing; not ours to redistribute
 samples/
 
+# Legacy font files used to check the tables (tests skip without them);
+# licence unknown, so not redistributed
+fonts/
+
 # Dependencies
 node_modules/
 
