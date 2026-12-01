@@ -14,8 +14,10 @@ describe("tableFor", () => {
     for (const f of ["Sylfaen", "Times New Roman", "Calibri", "Arial"]) expect(tableFor(f)).toBeUndefined();
   });
 
-  // Found in samples/ on 2026-12-01: same keyboard layout, not matched yet.
-  it.todo("recognises Grigolia and LitNusx");
+  it("uses the AcadNusx table for Grigolia and LitNusx, which share its layout", () => {
+    expect(tableFor("Grigolia")).toBe(acad);
+    expect(tableFor("LitNusx")).toBe(acad);
+  });
 });
 
 describe("AcadNusx", () => {

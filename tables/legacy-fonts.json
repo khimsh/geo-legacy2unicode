@@ -8,7 +8,7 @@
       "to": "თქვგლედზმღკოსნრაპყიუფხჯჩშწცძტჟბჭჰი№"
     },
     "acadnusx": {
-      "note": "Georgian letters on Latin keys, as on the Georgian keyboard. Checked against the font's glyphs (scripts/font-glyphs.ts) and samples/ on 2026-12-01. 'drop' lists characters the font draws nothing for: readers of the original never saw them (mostly capitals left by Word's AutoCorrect, as in 'Mmuxli'). I, V and X draw Latin letters and stay. AcadMtavr uses this table and becomes ordinary Mkhedruli, not Mtavruli; its own font hasn't been checked.",
+      "note": "Georgian letters on Latin keys, as on the Georgian keyboard. Checked against the font's glyphs (scripts/font-glyphs.ts) and samples/ on 2026-12-01. 'drop' lists characters the font draws nothing for: readers of the original never saw them (mostly capitals left by Word's AutoCorrect, as in 'Mmuxli'). I, V and X draw Latin letters and stay. Grigolia and LitNusx have the same layout and the same empty keys (checked against their fonts). AcadMtavr uses this table and becomes ordinary Mkhedruli, not Mtavruli; its own font hasn't been checked.",
       "from": "abgdevzTiklmnopJrstufqRySCcZwWxjh#$`~_",
       "to": "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ№§„“–",
       "drop": "ABDEFGHKLMNOPQUY@^'…"
@@ -16,6 +16,6 @@
   },
   "fonts": [
     { "pattern": "kolkheti", "table": "kolkheti" },
-    { "pattern": "acad(nusx|mtavr)", "table": "acadnusx" }
+    { "pattern": "acad(nusx|mtavr)|grigolia|litnusx", "table": "acadnusx" }
   ]
 }
