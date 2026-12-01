@@ -2,20 +2,21 @@
  * Shows what a legacy font draws for each key, so a table can be checked
  * against the font itself rather than against guesses from documents.
  *
- * Prints, for each printable ASCII character and the Windows-1252
- * punctuation Word inserts: the glyph's name, how many contours it has (0 is
+ * Prints, for each printable ASCII character, the Windows-1252 punctuation
+ * Word inserts, and the Latin-1 range (where some fonts put Georgian): the glyph's name, how many contours it has (0 is
  * an empty glyph: the font draws nothing), its width, and which other
  * characters share the same outline. With --svg, also writes a sheet of
  * every glyph for looking at.
  *
- *     npx tsx scripts/font-glyphs.ts fonts/acadnusx.ttf [--svg sheet.svg]
+ *     npx tsx scripts/font-glyphs.ts fonts/acadnusx.ttf [--svg sheet.svg] [--range C0-E5]
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
 import opentype, { type Glyph } from "opentype.js";
 
 const ASCII = Array.from({ length: 0x7f - 0x21 }, (_, i) => String.fromCharCode(0x21 + i));
-const WORD_PUNCTUATION = [..."‘’“”„–—…•«»№"];
+const LATIN1 = Array.from({ length: 0x100 - 0xa1 }, (_, i) => String.fromCharCode(0xa1 + i)); // Kolkheti-style fonts
+const WORD_PUNCTUATION = [..."‘’“”„–—…•№"];
 
 function contours(g: Glyph): number {
   return g.path.commands.filter((c) => c.type === "M").length;
@@ -23,7 +24,7 @@ function contours(g: Glyph): number {
 
 function main(): void {
   const args = process.argv.slice(2);
-  const file = args.find((a) => !a.startsWith("--") && !a.endsWith(".svg"));
+  const file = args.find((a) => /\.(ttf|otf)$/i.test(a));
   const svgIdx = args.indexOf("--svg");
   const svgOut = svgIdx >= 0 ? args[svgIdx + 1] : undefined;
   if (!file) {
@@ -33,8 +34,13 @@ function main(): void {
   const bytes = readFileSync(file);
   const font = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
 
-  const chars = [...ASCII, ...WORD_PUNCTUATION].filter((c) => font.hasChar(c));
-  const missing = [...ASCII, ...WORD_PUNCTUATION].filter((c) => !font.hasChar(c));
+  const rangeIdx = args.indexOf("--range");
+  const range = rangeIdx >= 0 ? args[rangeIdx + 1]!.split("-").map((h) => parseInt(h, 16)) : undefined;
+  const wanted = range
+    ? Array.from({ length: range[1]! - range[0]! + 1 }, (_, i) => String.fromCodePoint(range[0]! + i))
+    : [...ASCII, ...WORD_PUNCTUATION, ...LATIN1];
+  const chars = wanted.filter((c) => font.hasChar(c));
+  const missing = wanted.filter((c) => !font.hasChar(c));
 
   // Characters that share an outline (same path data) draw the same shape.
   const byOutline = new Map<string, string[]>();

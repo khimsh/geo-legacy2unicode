@@ -14,9 +14,13 @@ describe("tableFor", () => {
     for (const f of ["Sylfaen", "Times New Roman", "Calibri", "Arial"]) expect(tableFor(f)).toBeUndefined();
   });
 
-  it("uses the AcadNusx table for Grigolia and LitNusx, which share its layout", () => {
-    expect(tableFor("Grigolia")).toBe(acad);
-    expect(tableFor("LitNusx")).toBe(acad);
+  it("uses the AcadNusx table for the fonts that share its layout", () => {
+    for (const f of ["Grigolia", "LitNusx", "LitMtavrPS"]) expect(tableFor(f)).toBe(acad);
+  });
+
+  it("leaves Academiuri Nu and academiury alone until their layouts are known", () => {
+    expect(tableFor("Academiuri Nu")).toBeUndefined();
+    expect(tableFor("academiury")).toBeUndefined();
   });
 });
 
@@ -50,5 +54,15 @@ describe("AcadNusx", () => {
   it("drops characters the font draws nothing for", () => {
     expect(convert("Mmuxli 1. Ggulmkerdis", acad)).toBe("მუხლი 1. გულმკერდის");
     expect(convert("Profesiuli", acad)).toBe("როფესიული"); // as the original showed it
+  });
+});
+
+describe("Geo fonts (Geo_Times, Geo_Academiuri, SPAcademi)", () => {
+  const geo = TABLES["geo-latin1"]!;
+
+  it("convert the Latin-1 letters and nothing else", () => {
+    expect(tableFor("Geo_Times")).toBe(geo);
+    expect(convert("ÓÀØÀÒÈÅÄËÏ", geo)).toBe("საქართველო");
+    expect(convert("Harrison's Principles, 18th ed.", geo)).toBe("Harrison's Principles, 18th ed.");
   });
 });

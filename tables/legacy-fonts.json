@@ -8,14 +8,20 @@
       "to": "თქვგლედზმღკოსნრაპყიუფხჯჩშწცძტჟბჭჰი№"
     },
     "acadnusx": {
-      "note": "Georgian letters on Latin keys, as on the Georgian keyboard. Checked against the font's glyphs (scripts/font-glyphs.ts) and samples/ on 2026-12-01. 'drop' lists characters the font draws nothing for: readers of the original never saw them (mostly capitals left by Word's AutoCorrect, as in 'Mmuxli'). I, V and X draw Latin letters and stay. Grigolia and LitNusx have the same layout and the same empty keys (checked against their fonts). AcadMtavr uses this table and becomes ordinary Mkhedruli, not Mtavruli; its own font hasn't been checked.",
+      "note": "Georgian letters on Latin keys, as on the Georgian keyboard. Checked against the font's glyphs (scripts/font-glyphs.ts) and samples/ on 2026-12-01. 'drop' lists characters the font draws nothing for: readers of the original never saw them (mostly capitals left by Word's AutoCorrect, as in 'Mmuxli'). I, V and X draw Latin letters and stay. AcadMtavr, Grigolia, LitNusx and LitMtavrPS have the same layout and the same empty keys (checked against their fonts). AcadMtavr and LitMtavrPS draw capital-style letters but become ordinary Mkhedruli, not Mtavruli.",
       "from": "abgdevzTiklmnopJrstufqRySCcZwWxjh#$`~_",
       "to": "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ№§„“–",
       "drop": "ABDEFGHKLMNOPQUY@^'…"
+    },
+    "geo-latin1": {
+      "note": "Latin on the ASCII keys, and the Georgian alphabet in order (with the archaic ჱ ჲ ჳ ჴ ჵ) on Windows-1252 À-å, so only those characters change. Checked against the Geo_Times, Geo_Academiuri and SPAcademi fonts on 2026-12-01 (Geo_Academiuri leaves the archaic letters blank).",
+      "from": "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäå",
+      "to": "აბგდევზჱთიკლმნჲოპჟრსტჳუფქღყშჩცძწჭხჴჯჰჵ"
     }
   },
   "fonts": [
     { "pattern": "kolkheti", "table": "kolkheti" },
-    { "pattern": "acad(nusx|mtavr)|grigolia|litnusx", "table": "acadnusx" }
+    { "pattern": "acad(nusx|mtavr)|grigolia|lit(nusx|mtavr)", "table": "acadnusx" },
+    { "pattern": "geo_?(times|academiuri)|spacademi", "table": "geo-latin1" }
   ]
 }
