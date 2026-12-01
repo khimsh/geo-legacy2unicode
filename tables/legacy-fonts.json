@@ -17,11 +17,23 @@
       "note": "Latin on the ASCII keys, and the Georgian alphabet in order (with the archaic ჱ ჲ ჳ ჴ ჵ) on Windows-1252 À-å, so only those characters change. Checked against the Geo_Times, Geo_Academiuri and SPAcademi fonts on 2026-12-01 (Geo_Academiuri leaves the archaic letters blank).",
       "from": "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäå",
       "to": "აბგდევზჱთიკლმნჲოპჟრსტჳუფქღყშჩცძწჭხჴჯჰჵ"
+    },
+    "aaacademiury": {
+      "note": "Latin on the ASCII keys, and Georgian on Windows-1252 À-ß and again on à-ÿ, in the order of the Russian alphabet on those code points (А→ა, Б→ბ, В→ვ...), with ჰ on ¡ ¨ ¸ ¿. Read off the AAAcademiury Bold font on 2026-12-01.",
+      "from": "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ¡¨¸¿",
+      "to": "აბვგდეჟზიღკლმნოპრსტუფხცჩშწჯთქძყჭაბვგდეჟზიღკლმნოპრსტუფხცჩშწჯთქძყჭჰჰჰჰ"
+    },
+    "gg-literm": {
+      "note": "Like AcadNusx, but ჩ is on G (the font has no C) and the punctuation keys differ. The unused capitals have no glyphs at all, so Word shows them in a fallback font and they stay. Read off the G&G_LiterM font on 2026-12-01. G&G_Liter (without M), named in one sample's styles, is unchecked and not matched.",
+      "from": "abcdefghijklmnopqrstuvwxyzGJRSTWZ\"#$&'^_`~{}@<>",
+      "to": "აბცდეფგჰიჯკლმნოპქრსტუვწხყზჩჟღშთჭძ”№§°’…–„“«»©‹›"
     }
   },
   "fonts": [
     { "pattern": "kolkheti", "table": "kolkheti" },
     { "pattern": "acad(nusx|mtavr)|grigolia|lit(nusx|mtavr)", "table": "acadnusx" },
-    { "pattern": "geo_?(times|academiuri)|spacademi", "table": "geo-latin1" }
+    { "pattern": "geo_?(times|academiuri)|spacademi", "table": "geo-latin1" },
+    { "pattern": "aaacademiury", "table": "aaacademiury" },
+    { "pattern": "g&g_literm", "table": "gg-literm" }
   ]
 }

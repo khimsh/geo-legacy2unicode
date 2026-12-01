@@ -20,6 +20,8 @@ const FONTS: { file: string; name: string; table: string; blankButMapped?: strin
   { file: "spacademi", name: "SPAcademi", table: "geo-latin1" },
   // Has no glyphs for the archaic letters; mapping them anyway is harmless.
   { file: "geo-academiuri", name: "Geo_Academiuri", table: "geo-latin1", blankButMapped: "ÇÎÕâå" },
+  { file: "aaacademiury_bold", name: "AAAcademiury", table: "aaacademiury" },
+  { file: "G&G_LiterM Normal", name: "G&G_LiterM", table: "gg-literm" },
 ];
 
 const PRINTABLE = [...Array.from({ length: 0x7f - 0x21 }, (_, i) => String.fromCharCode(0x21 + i)), "…"];

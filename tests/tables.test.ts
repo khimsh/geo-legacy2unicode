@@ -66,3 +66,25 @@ describe("Geo fonts (Geo_Times, Geo_Academiuri, SPAcademi)", () => {
     expect(convert("Harrison's Principles, 18th ed.", geo)).toBe("Harrison's Principles, 18th ed.");
   });
 });
+
+describe("AAAcademiury", () => {
+  const t = TABLES["aaacademiury"]!;
+  it("converts Latin-1 in Russian-alphabet order, either case, and leaves ASCII", () => {
+    expect(tableFor("AAAcademiury")).toBe(t);
+    expect(convert("ÑÀÜÀÐÛÂÅËÎ", t)).toBe("საქართველო");
+    expect(convert("ñàüàðûâåëî (ICD-10)", t)).toBe("საქართველო (ICD-10)");
+    expect(convert("¿Å¡", t)).toBe("ჰეჰ");
+  });
+});
+
+describe("G&G_LiterM", () => {
+  const t = TABLES["gg-literm"]!;
+  it("puts ჩ on G and maps its own punctuation", () => {
+    expect(tableFor("G&G_LiterM")).toBe(t);
+    expect(convert("Gveni `saqarTvelo~", t)).toBe("ჩვენი „საქართველო“");
+    expect(convert("Cveni", t)).toBe("Cვენი"); // no C in the font: Word shows a fallback Latin C
+  });
+  it("is not used for G&G_Liter, which is unchecked", () => {
+    expect(tableFor("G&G_Liter")).toBeUndefined();
+  });
+});
