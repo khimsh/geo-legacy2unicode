@@ -20,8 +20,12 @@ describe("tableFor", () => {
 
 describe("AcadNusx", () => {
   it("maps all 33 letters", () => {
-    expect(acad.size).toBe(33);
+    expect([...acad.values()].filter((v) => /\p{Script=Georgian}/u.test(v))).toHaveLength(33);
     expect(convert("saqarTvelo", acad)).toBe("საქართველო");
+  });
+
+  it("turns AcadMtavr into ordinary Mkhedruli, not Mtavruli", () => {
+    expect(convert("programis specifiuri nawili", tableFor("AcadMtavr")!)).toBe("პროგრამის სპეციფიური ნაწილი");
   });
 
   it("converts passages from samples/ as a reader of the original sees them", () => {
@@ -35,9 +39,14 @@ describe("AcadNusx", () => {
     expect(convert("moduli 3. ნაწლავის", acad)).toBe("მოდული 3. ნაწლავის");
   });
 
-  // Seen in samples/, not decided yet; see the 2026-12-01 report.
-  it.todo("` and ~ become the Georgian quotes „ and “");
-  it.todo("_ becomes a dash");
-  it.todo("# becomes №");
-  it.todo("stray capitals such as the M in 'Mmuxli' are dropped, if the font draws nothing for them");
+  it("maps the punctuation keys to what the font draws", () => {
+    expect(convert("`infeqciuri sneulebebi~", acad)).toBe("„ინფექციური სნეულებები“");
+    expect(convert("infeqciebi _ sapronozebi", acad)).toBe("ინფექციები – საპრონოზები");
+    expect(convert("moduli #3, $ 2", acad)).toBe("მოდული №3, § 2");
+  });
+
+  it("drops characters the font draws nothing for", () => {
+    expect(convert("Mmuxli 1. Ggulmkerdis", acad)).toBe("მუხლი 1. გულმკერდის");
+    expect(convert("Profesiuli", acad)).toBe("როფესიული"); // as the original showed it
+  });
 });
