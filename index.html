@@ -16,13 +16,9 @@
       <p class="encoded" aria-hidden="true">Zveli Sriftidan unikodSi</p>
       <h1>ძველი შრიფტიდან უნიკოდში</h1>
       <p class="lede">
-        AcadNusx-ში, LitNusx-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტი იმ კომპიუტერზე, სადაც ეს შრიფტი არ
-        აყენია, ასე ჩანს: <span class="latin">saqarTvelo</span>. აქ მას ჩვეულებრივ ქართულ ტექსტად აქცევთ, რომელიც
-        ყველგან სწორად იკითხება: <span class="georgian">საქართველო</span>.
-      </p>
-      <p class="privacy">
-        ყველაფერი თქვენს ბრაუზერში ხდება. ფაილი და ტექსტი არსად იგზავნება და არსად ინახება, სტატისტიკა არ გროვდება,
-        ამიტომ ოფიციალური დოკუმენტებისთვისაც უსაფრთხოა.
+        ძველ შრიფტებში (AcadNusx, LitNusx და სხვ.) აკრეფილი ტექსტი სხვა კომპიუტერზე ასე ჩანს:
+        <span class="latin">saqarTvelo</span>. აქ მას ჩვეულებრივ ქართულ ტექსტად აქცევთ, რომელიც ყველგან იკითხება:
+        <span class="georgian">საქართველო</span>.
       </p>
     </header>
 
@@ -38,11 +34,16 @@
           <span class="drop-title">ჩააგდეთ აქ .docx ან .doc ფაილი</span>
           <span class="drop-or">ან <span class="button-like">აირჩიეთ ფაილი</span></span>
         </label>
+        <p class="assurance">
+          ფაილი თქვენს კომპიუტერს არ ტოვებს: გადაყვანა ბრაუზერში ხდება, არაფერი იგზავნება და არაფერი ინახება.
+          ოფიციალური დოკუმენტებისთვისაც უსაფრთხოა.
+        </p>
 
         <p id="file-status" class="status" role="status" aria-live="polite"></p>
 
         <div id="doc-choice" class="doc-choice" hidden>
           <h2>ეს ძველი ფორმატის (.doc) ფაილია</h2>
+          <p id="doc-name" class="file-name"></p>
           <div class="option recommended">
             <h3>გირჩევთ: შეინახეთ .docx-ად და ატვირთეთ ხელახლა</h3>
             <p>ასე შენარჩუნდება ყველაფერი: ფორმატირება, ცხრილები, სურათები, სიები.</p>
@@ -62,6 +63,7 @@
               <summary>Google Docs</summary>
               <p>ატვირთეთ ფაილი Google Drive-ზე, გახსენით Google Docs-ით, შემდეგ <b>File → Download → Microsoft Word (.docx)</b>. გაითვალისწინეთ: ასე ფაილი Google-ის სერვერზე აიტვირთება.</p>
             </details>
+            <button type="button" id="pick-docx" class="button">აირჩიეთ შენახული .docx</button>
           </div>
           <div class="option">
             <h3>ან გადაიყვანეთ მხოლოდ ტექსტი</h3>
@@ -75,6 +77,8 @@
 
         <div id="file-result" class="result" hidden>
           <div class="result-head">
+            <h2>ფაილი მზადაა</h2>
+            <p id="result-name" class="file-name"></p>
             <p id="file-summary"></p>
             <a id="download" class="button" download>გადმოწერეთ გადაყვანილი ფაილი</a>
           </div>
@@ -87,15 +91,16 @@
 
       <section id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
         <label for="text-input" class="field-label">ჩასვით ტექსტი</label>
-        <textarea id="text-input" rows="7" spellcheck="false" placeholder="მაგალითად: sarezidento programa `infeqciuri sneulebebi~"></textarea>
-        <div class="text-head">
-          <p class="hint">
-            შრიფტი ტექსტიდან ჩანს, ამიტომ სიტყვა-სიტყვით ვარჩევთ, რა გადავიყვანოთ. თუ რომელიმე სიტყვა შეცდომით გადავიდა
-            (მაგალითად, ლათინური ტერმინი) ან პირიქით, დააწკაპუნეთ მასზე.
-          </p>
-          <button type="button" id="copy" class="secondary" disabled>ტექსტის კოპირება</button>
+        <textarea id="text-input" rows="6" spellcheck="false" placeholder="მაგალითად: sarezidento programa `infeqciuri sneulebebi~"></textarea>
+        <p class="assurance">ტექსტი თქვენს კომპიუტერს არ ტოვებს: გადაყვანა ბრაუზერში ხდება.</p>
+        <div id="text-result" hidden>
+          <div class="text-head">
+            <h2>შედეგი</h2>
+            <button type="button" id="copy" class="secondary">ტექსტის კოპირება</button>
+          </div>
+          <p class="hint">თუ სიტყვა შეცდომით გადავიდა ან გადასაყვანი დარჩა, დააწკაპუნეთ მასზე.</p>
+          <div id="text-output" class="document" aria-live="polite"></div>
         </div>
-        <div id="text-output" class="document" aria-live="polite"></div>
       </section>
     </main>
 

@@ -132,6 +132,7 @@ async function handleFile(file: File): Promise<void> {
   );
   download.href = downloadUrl;
   download.download = `${file.name.replace(/\.docx?$/i, "")}-უნიკოდი.docx`;
+  $("result-name").textContent = download.download;
 
   renderPreview(r.preview, $("file-preview"));
   const more = $("preview-more");
@@ -145,12 +146,15 @@ async function handleFile(file: File): Promise<void> {
   };
   if (r.format === "doc") {
     setStatus("");
+    $("doc-name").textContent = file.name;
     docChoice.hidden = false;
     $("doc-text-only").onclick = show;
   } else {
     show();
   }
 }
+
+$("pick-docx").addEventListener("click", () => input.click());
 
 input.addEventListener("change", () => {
   const f = input.files?.[0];
@@ -174,6 +178,7 @@ drop.addEventListener("drop", (e) => {
 const textInput = $<HTMLTextAreaElement>("text-input");
 const textOutput = $("text-output");
 const copy = $<HTMLButtonElement>("copy");
+const textResult = $("text-result");
 let pieces: Piece[] = [];
 let latest = 0;
 
@@ -192,7 +197,7 @@ function renderPieces(): void {
     b.title = p.table ? `დაბრუნება: ${p.original}` : "გადაყვანა";
     textOutput.append(b);
   });
-  copy.disabled = !pieces.some((p) => p.text.trim());
+  textResult.hidden = !pieces.some((p) => p.text.trim());
 }
 
 textOutput.addEventListener("click", (e) => {

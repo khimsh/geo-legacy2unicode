@@ -73,7 +73,7 @@ footer {
 
 /* The title, first as it looks without the old font, then as it should. */
 .masthead {
-  padding: 3.5rem 0 2rem;
+  padding: 3rem 0 1.75rem;
 }
 
 .encoded {
@@ -87,14 +87,14 @@ footer {
 
 h1 {
   margin: 0.35rem 0 1.25rem;
-  font: 600 clamp(2rem, 6vw, 3.1rem) / 1.15 var(--serif);
+  font: 600 clamp(1.75rem, 5.5vw, 2.9rem) / 1.15 var(--serif);
   letter-spacing: -0.01em;
 }
 
 .lede {
-  margin: 0 0 1.25rem;
+  margin: 0;
   font-size: 1.075rem;
-  max-width: 40rem;
+  max-width: 38rem;
 }
 
 .latin {
@@ -106,11 +106,12 @@ h1 {
   font-family: var(--serif);
 }
 
-/* The promise people need before uploading an official document: plain, set apart by weight, not decoration. */
-.privacy {
-  margin: 0;
-  max-width: 40rem;
-  font-weight: 600;
+/* The promise people need at the moment they hand over an official document. */
+.assurance {
+  margin: 0.75rem 0 0;
+  font-size: 0.925rem;
+  color: var(--muted);
+  max-width: 38rem;
 }
 
 h2 {
@@ -132,13 +133,15 @@ h3 {
 }
 
 [role="tab"] {
-  font: inherit;
+  font: 400 1rem/1.3 var(--sans);
   color: var(--muted);
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
+  border-radius: 0;
   padding: 0.6rem 0.9rem 0.5rem;
   margin-bottom: -1px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -148,10 +151,10 @@ h3 {
   font-weight: 600;
 }
 
-/* Buttons */
-button,
+/* Buttons (tabs and words in the pasted text have their own styles) */
 .button,
-.button-like {
+.button-like,
+.secondary {
   font: 600 0.975rem/1.2 var(--sans);
   border-radius: 6px;
   padding: 0.7rem 1.1rem;
@@ -221,8 +224,11 @@ button:disabled {
 }
 
 .status {
-  min-height: 1.6em;
   margin: 1rem 0;
+}
+
+.status:empty {
+  display: none;
 }
 
 .status.error {
@@ -232,7 +238,15 @@ button:disabled {
 
 /* .doc choice */
 .doc-choice {
-  margin: 1.5rem 0;
+  margin: 2rem 0 1.5rem;
+}
+
+.doc-choice h2 {
+  margin-bottom: 0.15rem;
+}
+
+.doc-choice .button {
+  margin-top: 1rem;
 }
 
 .option {
@@ -270,22 +284,32 @@ details p {
 }
 
 /* Results */
+.result {
+  margin-top: 2rem;
+}
+
 .result-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 1rem 0 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.result-head h2 {
+  margin-bottom: 0.15rem;
 }
 
 .result-head p {
-  margin: 0;
-  max-width: 30rem;
+  margin: 0 0 1rem;
+  max-width: 38rem;
+}
+
+.file-name {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
 }
 
 .preview-title {
-  margin-top: 1rem;
+  margin-top: 0;
 }
 
 .hint {
@@ -366,17 +390,20 @@ textarea {
   resize: vertical;
 }
 
+#text-result {
+  margin-top: 2rem;
+}
+
 .text-head {
   display: flex;
   gap: 1rem;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  margin: 1rem 0;
+  margin-bottom: 0.25rem;
 }
 
-.text-head .hint {
+.text-head h2 {
   margin: 0;
-  max-width: 32rem;
 }
 
 footer {
@@ -392,21 +419,26 @@ footer a {
 }
 
 @media (max-width: 34rem) {
-  .text-head {
-    flex-direction: column;
-  }
   .masthead {
-    padding-top: 2rem;
+    padding: 1.75rem 0 1.25rem;
+  }
+  .lede {
+    font-size: 1rem;
+  }
+  .drop {
+    padding: 1.5rem 1.25rem;
   }
 }
 
+/* The result arrives with a short settle, starting visible so nothing depends on the animation. */
 @media (prefers-reduced-motion: no-preference) {
   .result:not([hidden]) {
-    animation: settle 0.25s ease-out;
+    animation: settle 0.3s ease-out;
   }
   @keyframes settle {
     from {
-      opacity: 0;
+      opacity: 0.4;
+      transform: translateY(4px);
     }
   }
 }
