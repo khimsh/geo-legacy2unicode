@@ -1,0 +1,412 @@
+/*
+ * Office paper, blue-black ink, and the violet of an official stamp. The
+ * violet is the one accent: actions, and text the page has converted.
+ */
+
+:root {
+  --paper: #f5f6f8;
+  --sheet: #ffffff;
+  --ink: #1d2233;
+  --muted: #5d6273;
+  --rule: #d9dce4;
+  --stamp: #5b3fa0;
+  --stamp-ink: #ffffff;
+  --stamp-tint: #ece6f8;
+  --warn: #8a5300;
+  --warn-tint: #fff3dd;
+  --sans: "Noto Sans Georgian", "Sylfaen", system-ui, sans-serif;
+  --serif: "Noto Serif Georgian", "Sylfaen", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14161f;
+    --sheet: #1c1f2b;
+    --ink: #e6e7ec;
+    --muted: #a3a7b5;
+    --rule: #333847;
+    --stamp: #a792e8;
+    --stamp-ink: #14161f;
+    --stamp-tint: #2e2647;
+    --warn: #f0b867;
+    --warn-tint: #33280f;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #14161f;
+  --sheet: #1c1f2b;
+  --ink: #e6e7ec;
+  --muted: #a3a7b5;
+  --rule: #333847;
+  --stamp: #a792e8;
+  --stamp-ink: #14161f;
+  --stamp-tint: #2e2647;
+  --warn: #f0b867;
+  --warn-tint: #33280f;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  padding: 0 16px;
+}
+
+.masthead,
+main,
+footer {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+/* The title, first as it looks without the old font, then as it should. */
+.masthead {
+  padding: 3.5rem 0 2rem;
+}
+
+.encoded {
+  margin: 0;
+  font: 400 clamp(1.05rem, 2.6vw, 1.35rem) / 1.2 var(--mono);
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--stamp);
+  text-decoration-thickness: 2px;
+}
+
+h1 {
+  margin: 0.35rem 0 1.25rem;
+  font: 600 clamp(2rem, 6vw, 3.1rem) / 1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0 0 1.25rem;
+  font-size: 1.075rem;
+  max-width: 40rem;
+}
+
+.latin {
+  font-family: var(--mono);
+  font-size: 0.95em;
+}
+
+.georgian {
+  font-family: var(--serif);
+}
+
+.privacy {
+  margin: 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--stamp);
+  max-width: 40rem;
+}
+
+h2 {
+  font: 600 1.3rem/1.3 var(--serif);
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font: 600 1.05rem/1.4 var(--sans);
+  margin: 0 0 0.4rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+
+[role="tab"] {
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.6rem 0.9rem 0.5rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--stamp);
+  font-weight: 600;
+}
+
+/* Buttons */
+button,
+.button,
+.button-like {
+  font: 600 0.975rem/1.2 var(--sans);
+  border-radius: 6px;
+  padding: 0.7rem 1.1rem;
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button,
+.button-like {
+  background: var(--stamp);
+  color: var(--stamp-ink);
+  border: 1px solid var(--stamp);
+}
+
+.secondary {
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+/* File drop */
+.drop {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.drop:focus-within {
+  outline: 3px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.drop.over {
+  border-color: var(--stamp);
+  background: var(--stamp-tint);
+}
+
+.drop-title {
+  font: 600 1.2rem/1.3 var(--serif);
+}
+
+.drop-or {
+  color: var(--muted);
+}
+
+.status {
+  min-height: 1.6em;
+  margin: 1rem 0;
+}
+
+.status.error {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* .doc choice */
+.doc-choice {
+  margin: 1.5rem 0;
+}
+
+.option {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.option p {
+  margin: 0 0 0.75rem;
+}
+
+details {
+  border-top: 1px solid var(--rule);
+}
+
+details:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+
+summary {
+  cursor: pointer;
+  padding: 0.55rem 0;
+  font-weight: 600;
+}
+
+details p {
+  margin: 0 0 0.8rem;
+}
+
+.warning {
+  background: var(--warn-tint);
+  color: var(--ink);
+  border-left: 3px solid var(--warn);
+  padding: 0.6rem 0.9rem;
+}
+
+/* Results */
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.result-head p {
+  margin: 0;
+  max-width: 30rem;
+}
+
+.preview-title {
+  margin-top: 1rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.925rem;
+  margin: 0 0 1rem;
+}
+
+/* The document: preview of a file, or the converted pasted text. */
+.document {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem);
+  font: 400 1.05rem/1.75 var(--serif);
+  overflow-wrap: anywhere;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.document:empty {
+  display: none;
+}
+
+.document p {
+  margin: 0 0 0.6rem;
+  white-space: pre-wrap;
+}
+
+.document .story {
+  font: 600 0.9rem/1.4 var(--sans);
+  color: var(--muted);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.changed {
+  background: var(--stamp-tint);
+  border-radius: 2px;
+}
+
+/* Pasted text: words that can be switched */
+.word {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.word.changed {
+  background: var(--stamp-tint);
+}
+
+.word:hover {
+  outline: 1px solid var(--stamp);
+}
+
+#text-output {
+  white-space: pre-wrap;
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+textarea {
+  width: 100%;
+  font: 400 1rem/1.5 var(--mono);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  resize: vertical;
+}
+
+.text-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+
+.text-head .hint {
+  margin: 0;
+  max-width: 32rem;
+}
+
+footer {
+  margin-top: 4rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+footer a {
+  color: var(--stamp);
+}
+
+@media (max-width: 34rem) {
+  .text-head {
+    flex-direction: column;
+  }
+  .masthead {
+    padding-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .result:not([hidden]) {
+    animation: settle 0.25s ease-out;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+    }
+  }
+}

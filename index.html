@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ძველი შრიფტიდან უნიკოდში</title>
+    <meta
+      name="description"
+      content="AcadNusx-ში, LitNusx-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტისა და Word-ის ფაილების გადაყვანა უნიკოდში. ყველაფერი ბრაუზერში ხდება, ფაილი არსად იგზავნება."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235B3FA0'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3E%E1%83%90%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="encoded" aria-hidden="true">Zveli Sriftidan unikodSi</p>
+      <h1>ძველი შრიფტიდან უნიკოდში</h1>
+      <p class="lede">
+        AcadNusx-ში, LitNusx-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტი იმ კომპიუტერზე, სადაც ეს შრიფტი არ
+        აყენია, ასე ჩანს: <span class="latin">saqarTvelo</span>. აქ მას ჩვეულებრივ ქართულ ტექსტად აქცევთ, რომელიც
+        ყველგან სწორად იკითხება: <span class="georgian">საქართველო</span>.
+      </p>
+      <p class="privacy">
+        ყველაფერი თქვენს ბრაუზერში ხდება. ფაილი და ტექსტი არსად იგზავნება და არსად ინახება, სტატისტიკა არ გროვდება,
+        ამიტომ ოფიციალური დოკუმენტებისთვისაც უსაფრთხოა.
+      </p>
+    </header>
+
+    <main>
+      <div class="tabs" role="tablist" aria-label="რას გადაიყვანთ">
+        <button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="true">Word-ის ფაილი</button>
+        <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">ტექსტის ჩასმა</button>
+      </div>
+
+      <section id="panel-file" role="tabpanel" aria-labelledby="tab-file">
+        <label class="drop" id="drop">
+          <input type="file" id="file-input" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" />
+          <span class="drop-title">ჩააგდეთ აქ .docx ან .doc ფაილი</span>
+          <span class="drop-or">ან <span class="button-like">აირჩიეთ ფაილი</span></span>
+        </label>
+
+        <p id="file-status" class="status" role="status" aria-live="polite"></p>
+
+        <div id="doc-choice" class="doc-choice" hidden>
+          <h2>ეს ძველი ფორმატის (.doc) ფაილია</h2>
+          <div class="option recommended">
+            <h3>გირჩევთ: შეინახეთ .docx-ად და ატვირთეთ ხელახლა</h3>
+            <p>ასე შენარჩუნდება ყველაფერი: ფორმატირება, ცხრილები, სურათები, სიები.</p>
+            <details>
+              <summary>Microsoft Word</summary>
+              <p>გახსენით ფაილი, შემდეგ <b>File → Save As</b> (ფაილი → შენახვა როგორც). <b>Save as type</b> ველში აირჩიეთ <b>Word Document (*.docx)</b> და დააჭირეთ <b>Save</b>.</p>
+            </details>
+            <details>
+              <summary>LibreOffice Writer</summary>
+              <p>გახსენით ფაილი, შემდეგ <b>File → Save As</b>. <b>File type</b> ველში აირჩიეთ <b>Word 2007–365 (.docx)</b>, დააჭირეთ <b>Save</b>, შემდეგ <b>Use Word 2007–365!</b></p>
+            </details>
+            <details>
+              <summary>Pages (Mac)</summary>
+              <p>გახსენით ფაილი, შემდეგ <b>File → Export To → Word…</b>, აირჩიეთ <b>.docx</b>, დააჭირეთ <b>Next</b> და <b>Export</b>.</p>
+            </details>
+            <details>
+              <summary>Google Docs</summary>
+              <p>ატვირთეთ ფაილი Google Drive-ზე, გახსენით Google Docs-ით, შემდეგ <b>File → Download → Microsoft Word (.docx)</b>. გაითვალისწინეთ: ასე ფაილი Google-ის სერვერზე აიტვირთება.</p>
+            </details>
+          </div>
+          <div class="option">
+            <h3>ან გადაიყვანეთ მხოლოდ ტექსტი</h3>
+            <p class="warning">
+              ფორმატირება დაიკარგება: შრიფტის ზომა, მუქი და დახრილი ასოები, ცხრილები, სურათები და სიები. მიიღებთ .docx ფაილს,
+              რომელშიც მხოლოდ ტექსტია, აბზაცებად დაყოფილი.
+            </p>
+            <button type="button" id="doc-text-only" class="secondary">მხოლოდ ტექსტის გადაყვანა</button>
+          </div>
+        </div>
+
+        <div id="file-result" class="result" hidden>
+          <div class="result-head">
+            <p id="file-summary"></p>
+            <a id="download" class="button" download>გადმოწერეთ გადაყვანილი ფაილი</a>
+          </div>
+          <h2 class="preview-title">გადახედვა</h2>
+          <p class="hint">მონიშნულია ძველი შრიფტიდან გადაყვანილი ტექსტი. დანარჩენი ტექსტი უცვლელია.</p>
+          <div id="file-preview" class="document"></div>
+          <p id="preview-more" class="hint" hidden></p>
+        </div>
+      </section>
+
+      <section id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <label for="text-input" class="field-label">ჩასვით ტექსტი</label>
+        <textarea id="text-input" rows="7" spellcheck="false" placeholder="მაგალითად: sarezidento programa `infeqciuri sneulebebi~"></textarea>
+        <div class="text-head">
+          <p class="hint">
+            შრიფტი ტექსტიდან ჩანს, ამიტომ სიტყვა-სიტყვით ვარჩევთ, რა გადავიყვანოთ. თუ რომელიმე სიტყვა შეცდომით გადავიდა
+            (მაგალითად, ლათინური ტერმინი) ან პირიქით, დააწკაპუნეთ მასზე.
+          </p>
+          <button type="button" id="copy" class="secondary" disabled>ტექსტის კოპირება</button>
+        </div>
+        <div id="text-output" class="document" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        ცნობს შრიფტებს: AcadNusx, AcadMtavr, LitNusx, LitMtavr, Grigolia, Kolkheti, Geo_Times, Geo_Academiuri,
+        SPAcademi, AAAcademiury, G&amp;G_LiterM. გადაყვანილი ტექსტი Sylfaen შრიფტით იწერება, რომელიც Windows-ს თან
+        მოყვება.
+      </p>
+      <p>
+        convert.ge დიდი ხანია აღარ მუშაობს. ეს გვერდი იმავეს აკეთებს, ოღონდ ფაილს არსად აგზავნის. კოდი ღიაა:
+        <a href="https://github.com/khimsh/geo-legacy2unicode">GitHub</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
