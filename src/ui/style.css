@@ -258,6 +258,20 @@ button:disabled {
   max-width: 44rem;
 }
 
+/* Questions people have before trusting the page with a document. */
+.faq {
+  margin-top: 4rem;
+  max-width: 44rem;
+}
+
+.faq h3 {
+  margin: 1.5rem 0 0.35rem;
+}
+
+.faq p {
+  margin: 0;
+}
+
 /* Files */
 .files {
   margin-top: 3.5rem;

@@ -3,11 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ძველი შრიფტიდან უნიკოდში</title>
+    <title>AcadNusx-დან უნიკოდში: ძველი ქართული შრიფტების გადამყვანი</title>
     <meta
       name="description"
-      content="AcadNusx-ში, LitNusx-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტისა და Word-ის ფაილების გადაყვანა უნიკოდში. ყველაფერი ბრაუზერში ხდება, ფაილი არსად იგზავნება."
+      content="AcadNusx-ში, LitNusx-ში, Grigolia-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტისა და Word-ის ფაილების (.docx, .doc) გადაყვანა უნიკოდში. უფასოა, convert.ge-ს მსგავსი; ფაილი არსად იგზავნება."
     />
+    <link rel="canonical" href="https://khimsh.github.io/geo-legacy2unicode/" />
+    <meta name="theme-color" content="#5b3fa0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:site_name" content="ძველი შრიფტიდან უნიკოდში" />
+    <meta property="og:title" content="AcadNusx-დან უნიკოდში: ძველი ქართული შრიფტების გადამყვანი" />
+    <meta property="og:description" content="AcadNusx-ში, LitNusx-ში, Grigolia-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტისა და Word-ის ფაილების (.docx, .doc) გადაყვანა უნიკოდში. უფასოა, convert.ge-ს მსგავსი; ფაილი არსად იგზავნება." />
+    <meta property="og:url" content="https://khimsh.github.io/geo-legacy2unicode/" />
+    <meta property="og:image" content="https://khimsh.github.io/geo-legacy2unicode/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zveli Sriftidan unikodSi, გადახაზული, და ქვემოთ: ძველი შრიფტიდან უნიკოდში" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ძველი შრიფტიდან უნიკოდში", "alternateName": ["geo-legacy2unicode", "AcadNusx to Unicode converter"], "url": "https://khimsh.github.io/geo-legacy2unicode/", "description": "AcadNusx-ში, LitNusx-ში, Grigolia-ში და სხვა ძველ ქართულ შრიფტებში აკრეფილი ტექსტისა და Word-ის ფაილების (.docx, .doc) გადაყვანა უნიკოდში. უფასოა, convert.ge-ს მსგავსი; ფაილი არსად იგზავნება.", "inLanguage": "ka", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GEL"}, "image": "https://khimsh.github.io/geo-legacy2unicode/social.png", "codeRepository": "https://github.com/khimsh/geo-legacy2unicode"}</script>
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235B3FA0'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3E%E1%83%90%3C/text%3E%3C/svg%3E" />
   </head>
@@ -109,23 +123,48 @@ muxli 1. programis mizani _ eqimis momzadeba saqarTveloSi</textarea>
         </div>
       </section>
 
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">ხშირი კითხვები</h2>
+        <h3>რატომ ჩანს ქართული ტექსტი ლათინური ასოებით?</h3>
+        <p>
+          Unicode-მდე ქართული შრიფტები (AcadNusx, LitNusx, Grigolia და სხვ.) ქართულ ასოებს ლათინური ასოების ადგილას
+          ხატავდა. ფაილში სინამდვილეში <span class="latin">saqarTvelo</span> წერია და მხოლოდ ამ შრიფტით ჩანს
+          „საქართველოდ“. სადაც შრიფტი არ აყენია, ტექსტი ლათინური ასოებით ჩანს. უნიკოდში გადაყვანილი ტექსტი ნებისმიერ
+          კომპიუტერსა და ტელეფონზე იკითხება და ძიებაშიც იძებნება.
+        </p>
+        <h3>რომელ შრიფტებს ცნობს?</h3>
+        <p>
+          AcadNusx, AcadMtavr, LitNusx, LitMtavr, Grigolia, Kolkheti, Geo_Times, Geo_Academiuri, SPAcademi, AAAcademiury
+          და G&amp;G_LiterM. თითოეული შემოწმებულია თავად შრიფტის ფაილთან. გადაყვანილი ტექსტი Sylfaen შრიფტით იწერება,
+          რომელიც Windows-ს თან მოყვება.
+        </p>
+        <h3>რა ემართება Word-ის ფაილის ფორმატირებას?</h3>
+        <p>
+          .docx ფაილში იცვლება მხოლოდ ძველ შრიფტში აკრეფილი ტექსტი; ფორმატირება, ცხრილები, სურათები, კოლონტიტულები და
+          სქოლიოები უცვლელი რჩება. ლათინური და რუსული ტექსტი, რომელიც ჩვეულებრივ შრიფტშია, არ იცვლება. ძველი .doc
+          ფაილიდან მხოლოდ ტექსტი გადადის, ამიტომ ჯობს ჯერ Word-ში .docx-ად შეინახოთ.
+        </p>
+        <h3>convert.ge-ს ნაცვლად გამოდგება?</h3>
+        <p>
+          დიახ. convert.ge დიდი ხანია აღარ მუშაობს. ეს გვერდი იმავეს აკეთებს, ოღონდ ფაილს სერვერზე არ აგზავნის:
+          გადაყვანა თქვენს ბრაუზერში ხდება, ამიტომ ოფიციალური დოკუმენტებისთვისაც უსაფრთხოა. გვერდი უფასოა და კოდი
+          ღიაა.
+        </p>
+      </section>
     </main>
 
     <footer>
-      <p>
-        ცნობს შრიფტებს: AcadNusx, AcadMtavr, LitNusx, LitMtavr, Grigolia, Kolkheti, Geo_Times, Geo_Academiuri,
-        SPAcademi, AAAcademiury, G&amp;G_LiterM. გადაყვანილი ტექსტი Sylfaen შრიფტით იწერება, რომელიც Windows-ს თან
-        მოყვება.
-      </p>
-      <p>
-        convert.ge დიდი ხანია აღარ მუშაობს. ეს გვერდი იმავეს აკეთებს, ოღონდ ფაილს არსად აგზავნის. კოდი ღიაა:
-        <a href="https://github.com/khimsh/geo-legacy2unicode">GitHub</a>.
-      </p>
+      <p>კოდი ღიაა: <a href="https://github.com/khimsh/geo-legacy2unicode">GitHub</a>.</p>
       <p>
         რამე არასწორად გადავიდა ან ფაილი ვერ იკითხება?
         <a href="https://github.com/khimsh/geo-legacy2unicode/issues/new">შეგვატყობინეთ GitHub-ზე</a> (საჭიროა GitHub-ის
         ანგარიში). შეტყობინება ყველასთვის ჩანს, ამიტომ ოფიციალურ დოკუმენტს ნუ მიამაგრებთ: ჩასვით მხოლოდ ის რამდენიმე
         სიტყვა, რომელიც არასწორად გადავიდა, და დაწერეთ, რა შრიფტში იყო.
+      </p>
+      <p lang="en">
+        Converts text typed in legacy pre-Unicode Georgian fonts (AcadNusx, LitNusx, Grigolia and others) and Word
+        documents to Unicode Georgian, entirely in your browser.
       </p>
     </footer>
 
