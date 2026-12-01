@@ -13,6 +13,8 @@ export type Story =
 /** Consecutive text in one font within one paragraph. */
 export interface Segment {
   story: Story;
+  /** Index of the paragraph the text belongs to, counting from 0 across the document. */
+  paragraph: number;
   font: string;
   text: string;
 }
@@ -26,24 +28,26 @@ export interface ReadDocument {
 /** Collects segments, joining text that continues the previous one. */
 export class SegmentBuilder {
   readonly segments: Segment[] = [];
-  private newParagraph = true;
+  private paragraphIndex = 0;
+  private atParagraphStart = true;
 
+  /** Starts a new paragraph. Empty paragraphs leave gaps in the numbering. */
   paragraph(): void {
-    this.newParagraph = true;
+    this.paragraphIndex++;
+    this.atParagraphStart = true;
   }
 
   add(story: Story, font: string, text: string): void {
     if (!text) return;
     const last = this.segments.at(-1);
-    if (last && !this.newParagraph && last.font === font && last.story === story) last.text += text;
-    else this.segments.push({ story, font, text });
-    this.newParagraph = false;
+    if (last && !this.atParagraphStart && last.font === font && last.story === story) last.text += text;
+    else this.segments.push({ story, paragraph: this.paragraphIndex, font, text });
+    this.atParagraphStart = false;
   }
 
-  /** Text that stands alone, such as a symbol from a w:sym element. */
+  /** Text kept in a segment of its own, such as a w:sym symbol. */
   addSeparate(story: Story, font: string, text: string): void {
-    this.paragraph();
-    this.add(story, font, text);
-    this.paragraph();
+    this.segments.push({ story, paragraph: this.paragraphIndex, font, text });
+    this.atParagraphStart = false;
   }
 }
