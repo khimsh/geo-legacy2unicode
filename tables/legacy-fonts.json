@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "note": "Temporary copy of geo-pdf2epub's legacy.py tables, unchanged, until the sharing decision is made.",
+  "tables": {
+    "kolkheti": {
+      "note": "Georgian letters on the Windows-1251 (Cyrillic) code points, read by PDFs as Latin-1. Verified against Wilde's 'Salome' (2020).",
+      "from": "àáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ¸¡¹",
+      "to": "თქვგლედზმღკოსნრაპყიუფხჯჩშწცძტჟბჭჰი№"
+    },
+    "acadnusx": {
+      "note": "Georgian letters on Latin keys, as on the Georgian keyboard. Letters checked against samples/ on 2026-12-01; punctuation not yet decided.",
+      "from": "abgdevzTiklmnopJrstufqRySCcZwWxjh",
+      "to": "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ"
+    }
+  },
+  "fonts": [
+    { "pattern": "kolkheti", "table": "kolkheti" },
+    { "pattern": "acad(nusx|mtavr)", "table": "acadnusx" }
+  ]
+}
