@@ -42,7 +42,12 @@ describe("convertDocx", () => {
 
   it("leaves other parts byte for byte", () => {
     expect(strFromU8(unzipSync(bytes)["word/media/image1.png"]!)).toBe("not really a png");
-    expect(strFromU8(unzipSync(bytes)["word/styles.xml"]!)).toBe(STYLES);
+  });
+
+  it("renames legacy fonts in the styles", () => {
+    const styles = strFromU8(unzipSync(bytes)["word/styles.xml"]!);
+    expect(styles).not.toContain("AcadNusx");
+    expect(styles).toContain('w:ascii="Sylfaen"');
   });
 
   it("renames legacy fonts on paragraph marks and other font slots too", () => {
@@ -55,6 +60,44 @@ describe("convertDocx", () => {
     const xml = strFromU8(unzipSync(convertDocx(marked).bytes)["word/document.xml"]!);
     expect(xml).not.toContain("AcadNusx");
     expect(readDocx(convertDocx(marked).bytes).segments[0]).toMatchObject({ font: "Times New Roman", text: "E. coli" });
+  });
+
+  describe("list labels", () => {
+    const lvl = (ilvl: number, fmt: string, text: string, rpr = "") =>
+      `<w:lvl w:ilvl="${ilvl}"><w:start w:val="1"/><w:numFmt w:val="${fmt}"/><w:lvlText w:val="${text}"/>${rpr}</w:lvl>`;
+    const numbering =
+      `<w:numbering ${NS}><w:abstractNum w:abstractNumId="0">` +
+      lvl(0, "lowerLetter", "%1)") +
+      lvl(1, "decimal", "%2_") +
+      lvl(2, "bullet", "•", `<w:rPr>${font("Symbol")}</w:rPr>`) +
+      `</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`;
+    const para = (ilvl: number, mark: string) =>
+      `<w:p><w:pPr><w:numPr><w:ilvl w:val="${ilvl}"/><w:numId w:val="1"/></w:numPr><w:rPr>${font(mark)}</w:rPr></w:pPr>` +
+      `<w:r><w:rPr>${font(mark)}</w:rPr><w:t>teqsti</w:t></w:r></w:p>`;
+    const input = docx({
+      "word/document.xml": body(para(0, "AcadNusx") + para(1, "AcadNusx") + para(2, "AcadNusx")),
+      "word/numbering.xml": numbering,
+      "word/fontTable.xml": `<w:fonts ${NS}><w:font w:name="AcadNusx"/><w:font w:name="Times New Roman"/></w:fonts>`,
+    });
+    const r = convertDocx(input);
+    const files = unzipSync(r.bytes);
+    const out = strFromU8(files["word/numbering.xml"]!);
+
+    it("keep the legacy font on levels that number with letters, so ა) stays ა)", () => {
+      expect(out).toContain('<w:lvlText w:val="%1)"/><w:rPr><w:rFonts w:ascii="AcadNusx" w:hAnsi="AcadNusx"/></w:rPr>');
+      expect(r.stats).toMatchObject({ pinnedListLevels: 1, keptFonts: ["AcadNusx"] });
+    });
+
+    it("convert the literal characters of other labels and leave their font to the paragraph", () => {
+      expect(out).toContain('<w:lvlText w:val="%2–"/>');
+      expect(out.match(/AcadNusx/g)).toHaveLength(2); // only the pinned level
+    });
+
+    it("keep a font in the font table only while a label still uses it", () => {
+      expect(strFromU8(files["word/fontTable.xml"]!)).toContain("AcadNusx");
+      const plain = convertDocx(docx({ "word/document.xml": body(para(1, "AcadNusx")), "word/numbering.xml": numbering, "word/fontTable.xml": `<w:fonts ${NS}><w:font w:name="AcadNusx"/></w:fonts>` }));
+      expect(strFromU8(unzipSync(plain.bytes)["word/fontTable.xml"]!)).not.toContain("AcadNusx");
+    });
   });
 
   it("counts what it converted", () => {

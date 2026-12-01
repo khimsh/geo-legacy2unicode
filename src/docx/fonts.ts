@@ -13,7 +13,7 @@ const WORD_DEFAULT_FONT = "Times New Roman";
 
 export class FontResolver {
   private readonly theme: Record<string, string> = {};
-  private readonly styles = new Map<string, { font?: string; basedOn?: string }>();
+  private readonly styles = new Map<string, { font?: string; basedOn?: string; numId?: string; ilvl?: string }>();
   private readonly defaultStyle: Record<string, string> = {};
   private readonly docDefault: string;
 
@@ -33,7 +33,13 @@ export class FontResolver {
       for (const st of children(s, "style")) {
         const id = attr(st, "styleId");
         if (!id) continue;
-        this.styles.set(id, { font: this.fontOf(child(st, "rPr")), basedOn: attr(child(st, "basedOn"), "val") });
+        const numPr = child(st, "pPr", "numPr");
+        this.styles.set(id, {
+          font: this.fontOf(child(st, "rPr")),
+          basedOn: attr(child(st, "basedOn"), "val"),
+          numId: attr(child(numPr, "numId"), "val"),
+          ilvl: attr(child(numPr, "ilvl"), "val"),
+        });
         const type = attr(st, "type");
         if (type && ["1", "true"].includes(attr(st, "default") ?? "")) this.defaultStyle[type] = id;
       }
@@ -64,6 +70,25 @@ export class FontResolver {
   /** The paragraph style a w:p uses. */
   paragraphStyle(p: Element): string | undefined {
     return attr(child(p, "pPr", "pStyle"), "val") ?? this.defaultStyle["paragraph"];
+  }
+
+  /** The font of a paragraph's mark, which Word also uses for its list label. */
+  markFont(p: Element, pStyle: string | undefined): string {
+    return this.fontOf(child(p, "pPr", "rPr")) ?? this.styleFont(pStyle) ?? this.docDefault;
+  }
+
+  /** The list a paragraph belongs to, set on the paragraph or by its style. */
+  listLevel(p: Element, pStyle: string | undefined): { numId: string; ilvl: string } | undefined {
+    const numPr = child(p, "pPr", "numPr");
+    let numId = attr(child(numPr, "numId"), "val");
+    let ilvl = attr(child(numPr, "ilvl"), "val");
+    const seen = new Set<string>();
+    for (let id = pStyle; id && !seen.has(id) && (!numId || !ilvl); id = this.styles.get(id)?.basedOn) {
+      seen.add(id);
+      numId ??= this.styles.get(id)?.numId;
+      ilvl ??= this.styles.get(id)?.ilvl;
+    }
+    return numId && numId !== "0" ? { numId, ilvl: ilvl ?? "0" } : undefined;
   }
 
   /** The font of a w:r inside a paragraph of style pStyle. */
