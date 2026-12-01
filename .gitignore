@@ -1,0 +1,32 @@
+# Real documents used for testing; not ours to redistribute
+samples/
+
+# Dependencies
+node_modules/
+
+# Build output (Vite) and test coverage
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Word's lock files for open documents
+~$*
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
