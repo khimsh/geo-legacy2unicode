@@ -59,6 +59,9 @@ function fontCounts(doc: ReadDocument): FontCount[] {
     .sort((a, b) => b.chars - a.chars);
 }
 
+/** Fonts every Windows and Mac computer has; other fonts in a .doc become the Unicode font. */
+const COMMON_FONTS = new Set(["Times New Roman", "Arial", "Calibri", "Cambria", "Courier New", "Georgia", "Tahoma", "Verdana", "Symbol"]);
+
 /** A .doc's text as a new .docx: legacy-font runs converted and set in the Unicode font. */
 function docToDocx(doc: ReadDocument, unicodeFont: string): Uint8Array {
   const paragraphs: (OutParagraph | OutHeading)[] = [];
@@ -68,7 +71,8 @@ function docToDocx(doc: ReadDocument, unicodeFont: string): Uint8Array {
     if (!last || last.story !== s.story || last.paragraph !== s.paragraph) paragraphs.push([]);
     last = s;
     const table = tableFor(s.font);
-    (paragraphs.at(-1) as OutParagraph).push(table ? { text: convert(s.text, table), font: unicodeFont } : { text: s.text, font: s.font });
+    const font = !table && COMMON_FONTS.has(s.font) ? s.font : unicodeFont;
+    (paragraphs.at(-1) as OutParagraph).push({ text: table ? convert(s.text, table) : s.text, font });
   }
   return writeDocx(paragraphs, unicodeFont);
 }

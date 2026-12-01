@@ -45,6 +45,18 @@ describe("convertDocx", () => {
     expect(strFromU8(unzipSync(bytes)["word/styles.xml"]!)).toBe(STYLES);
   });
 
+  it("renames legacy fonts on paragraph marks and other font slots too", () => {
+    const marked = docx({
+      "word/document.xml": body(
+        `<w:p><w:pPr><w:rPr>${font("AcadNusx")}</w:rPr></w:pPr>` +
+          `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="AcadNusx"/></w:rPr><w:t>E. coli</w:t></w:r></w:p>`,
+      ),
+    });
+    const xml = strFromU8(unzipSync(convertDocx(marked).bytes)["word/document.xml"]!);
+    expect(xml).not.toContain("AcadNusx");
+    expect(readDocx(convertDocx(marked).bytes).segments[0]).toMatchObject({ font: "Times New Roman", text: "E. coli" });
+  });
+
   it("counts what it converted", () => {
     expect(stats.fonts["AcadNusx"]!.runs).toBe(3);
   });
@@ -61,6 +73,11 @@ describe.skipIf(!existsSync(SAMPLE_DOC))("convertFile on a .doc", () => {
     const text = back.segments.map((s) => s.text).join("");
     expect(text).toContain("სარეზიდენტო პროგრამა");
     expect(back.segments.find((s) => s.text.includes("Contemporary Orthodontics"))?.font).toBe("Times New Roman");
+  });
+
+  it("names only fonts every computer has", () => {
+    const fonts = new Set(readDocx(r.output).segments.map((s) => s.font));
+    expect([...fonts].sort()).toEqual(["Sylfaen", "Times New Roman"]);
   });
 
   it("previews the change", () => {

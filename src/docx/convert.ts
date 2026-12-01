@@ -4,7 +4,9 @@
  * package is left byte for byte.
  *
  * Covered: the main document, headers, footers, footnotes, endnotes and
- * comments, including text boxes and tracked deletions. Styles are left
+ * comments, including text boxes and tracked deletions. In those parts every
+ * other mention of a legacy font (paragraph marks, the w:cs and w:eastAsia
+ * slots) is renamed too, so Word doesn't ask for a font no text uses. Styles are left
  * as they are, so automatic list labels keep their font: in a legacy font,
  * Word's "a)" shows as "ა)", and a Unicode font would turn it back into "a)".
  */
@@ -41,6 +43,21 @@ function setRunFont(doc: Document, r: Element, font: string): void {
   rf.removeAttributeNS(W, "hAnsiTheme");
   rf.setAttributeNS(W, "w:ascii", font);
   rf.setAttributeNS(W, "w:hAnsi", font);
+}
+
+const FONT_SLOTS = ["ascii", "hAnsi", "cs", "eastAsia"];
+
+/** Renames legacy fonts in a w:rFonts; returns whether anything changed. */
+function renameLegacy(rf: Element, font: string): boolean {
+  let changed = false;
+  for (const slot of FONT_SLOTS) {
+    const v = rf.getAttributeNS(W, slot);
+    if (v && tableFor(v)) {
+      rf.setAttributeNS(W, `w:${slot}`, font);
+      changed = true;
+    }
+  }
+  return changed;
 }
 
 export function convertDocx(bytes: Uint8Array, unicodeFont = DEFAULT_UNICODE_FONT): { bytes: Uint8Array; stats: ConvertStats } {
@@ -82,6 +99,9 @@ export function convertDocx(bytes: Uint8Array, unicodeFont = DEFAULT_UNICODE_FON
       }
     };
     walk(doc.documentElement!, undefined);
+    for (const rf of Array.from(doc.getElementsByTagNameNS(W, "rFonts"))) {
+      if (renameLegacy(rf, unicodeFont)) changed = true;
+    }
 
     if (changed) {
       const body = serializeXml(doc);
