@@ -474,7 +474,8 @@ footer {
   font-size: 0.925rem;
 }
 
-footer a {
+footer a,
+.status a {
   color: var(--stamp);
 }
 

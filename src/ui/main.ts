@@ -46,9 +46,18 @@ const ERRORS: Record<string, string> = {
   failed: "ფაილის წაკითხვა ვერ მოხერხდა. შეიძლება დაზიანებულია: სცადეთ Word-ში გახსნა და .docx-ად ხელახლა შენახვა.",
 };
 
+const ISSUES = "https://github.com/khimsh/geo-legacy2unicode/issues/new";
+
+/** Shows a status line; errors also offer to report the problem. */
 function setStatus(text: string, error = false): void {
   status.textContent = text;
   status.classList.toggle("error", error);
+  if (error) {
+    const a = document.createElement("a");
+    a.href = ISSUES;
+    a.textContent = "შეგვატყობინეთ GitHub-ზე";
+    status.append(" თუ ფიქრობთ, რომ ეს შეცდომაა, ", a, ".");
+  }
 }
 
 function renderPreview(paragraphs: PreviewParagraph[], into: HTMLElement): void {
