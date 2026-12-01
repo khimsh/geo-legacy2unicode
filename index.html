@@ -16,28 +16,48 @@
       <p class="encoded" aria-hidden="true">Zveli Sriftidan unikodSi</p>
       <h1>ძველი შრიფტიდან უნიკოდში</h1>
       <p class="lede">
-        ძველ შრიფტებში (AcadNusx, LitNusx და სხვ.) აკრეფილი ტექსტი სხვა კომპიუტერზე ასე ჩანს:
-        <span class="latin">saqarTvelo</span>. აქ მას ჩვეულებრივ ქართულ ტექსტად აქცევთ, რომელიც ყველგან იკითხება:
-        <span class="georgian">საქართველო</span>.
+        AcadNusx-ში, LitNusx-ში და სხვა ძველ შრიფტებში აკრეფილი ტექსტი, რომელიც სხვა კომპიუტერზე ლათინური ასოებით ჩანს,
+        ჩვეულებრივ ქართულ ტექსტად.
+      </p>
+      <p class="assurance">
+        ყველაფერი თქვენს ბრაუზერში ხდება: ტექსტი და ფაილი არსად იგზავნება და არსად ინახება. ოფიციალური
+        დოკუმენტებისთვისაც უსაფრთხოა.
       </p>
     </header>
 
     <main>
-      <div class="tabs" role="tablist" aria-label="რას გადაიყვანთ">
-        <button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="true">Word-ის ფაილი</button>
-        <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">ტექსტის ჩასმა</button>
-      </div>
+      <section class="converter" aria-labelledby="converter-title">
+        <h2 id="converter-title" class="visually-hidden">ტექსტის გადაყვანა</h2>
+        <div class="pane pane-in">
+          <label for="text-input" class="pane-label">ძველი შრიფტით: ჩასვით ან აკრიფეთ</label>
+          <textarea id="text-input" spellcheck="false" autocomplete="off">sarezidento programa `infeqciuri sneulebebi~
+muxli 1. programis mizani _ eqimis momzadeba saqarTveloSi</textarea>
+        </div>
+        <div class="pane pane-out">
+          <div class="pane-head">
+            <span class="pane-label" id="text-output-label">უნიკოდში</span>
+            <button type="button" id="copy" class="copy">კოპირება</button>
+          </div>
+          <div id="text-output" class="pane-text" aria-live="polite" aria-labelledby="text-output-label" data-empty="აქ გამოჩნდება ქართული ტექსტი">სარეზიდენტო პროგრამა „ინფექციური სნეულებები“
+მუხლი 1. პროგრამის მიზანი – ექიმის მომზადება საქართველოში</div>
+        </div>
+      </section>
+      <p class="hint converter-hint">
+        შრიფტი ჩასმულ ტექსტში აღარ ჩანს, ამიტომ სიტყვა-სიტყვით ვარჩევთ, რა გადავიყვანოთ. თუ სიტყვა შეცდომით გადავიდა
+        ან გადასაყვანი დარჩა, დააწკაპუნეთ მასზე.
+      </p>
 
-      <section id="panel-file" role="tabpanel" aria-labelledby="tab-file">
+      <section class="files" aria-labelledby="files-title">
+        <h2 id="files-title">Word-ის ფაილი</h2>
         <label class="drop" id="drop">
           <input type="file" id="file-input" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" />
           <span class="drop-title">ჩააგდეთ აქ .docx ან .doc ფაილი</span>
           <span class="drop-or">ან <span class="button-like">აირჩიეთ ფაილი</span></span>
+          <span class="drop-note">
+            იცვლება მხოლოდ ძველ შრიფტში აკრეფილი ტექსტი; ფორმატირება, ცხრილები და სურათები უცვლელი რჩება. ფაილი თქვენს
+            კომპიუტერს არ ტოვებს.
+          </span>
         </label>
-        <p class="assurance">
-          ფაილი თქვენს კომპიუტერს არ ტოვებს: გადაყვანა ბრაუზერში ხდება, არაფერი იგზავნება და არაფერი ინახება.
-          ოფიციალური დოკუმენტებისთვისაც უსაფრთხოა.
-        </p>
 
         <p id="file-status" class="status" role="status" aria-live="polite"></p>
 
@@ -83,25 +103,12 @@
             <a id="download" class="button" download>გადმოწერეთ გადაყვანილი ფაილი</a>
           </div>
           <h2 class="preview-title">გადახედვა</h2>
-          <p class="hint">მონიშნულია ძველი შრიფტიდან გადაყვანილი ტექსტი. დანარჩენი ტექსტი უცვლელია.</p>
+          <p class="hint">ხაზგასმულია ძველი შრიფტიდან გადაყვანილი ტექსტი. დანარჩენი ტექსტი უცვლელია.</p>
           <div id="file-preview" class="document"></div>
           <p id="preview-more" class="hint" hidden></p>
         </div>
       </section>
 
-      <section id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
-        <label for="text-input" class="field-label">ჩასვით ტექსტი</label>
-        <textarea id="text-input" rows="6" spellcheck="false" placeholder="მაგალითად: sarezidento programa `infeqciuri sneulebebi~"></textarea>
-        <p class="assurance">ტექსტი თქვენს კომპიუტერს არ ტოვებს: გადაყვანა ბრაუზერში ხდება.</p>
-        <div id="text-result" hidden>
-          <div class="text-head">
-            <h2>შედეგი</h2>
-            <button type="button" id="copy" class="secondary">ტექსტის კოპირება</button>
-          </div>
-          <p class="hint">თუ სიტყვა შეცდომით გადავიდა ან გადასაყვანი დარჩა, დააწკაპუნეთ მასზე.</p>
-          <div id="text-output" class="document" aria-live="polite"></div>
-        </div>
-      </section>
     </main>
 
     <footer>

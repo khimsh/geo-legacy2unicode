@@ -67,8 +67,17 @@ body {
 .masthead,
 main,
 footer {
-  max-width: 46rem;
+  max-width: 64rem;
   margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The title, first as it looks without the old font, then as it should. */
@@ -94,7 +103,8 @@ h1 {
 .lede {
   margin: 0;
   font-size: 1.075rem;
-  max-width: 38rem;
+  max-width: 40rem;
+  color: var(--muted);
 }
 
 .latin {
@@ -106,12 +116,12 @@ h1 {
   font-family: var(--serif);
 }
 
-/* The promise people need at the moment they hand over an official document. */
+/* The promise people need before they hand over an official document. */
 .assurance {
-  margin: 0.75rem 0 0;
-  font-size: 0.925rem;
-  color: var(--muted);
-  max-width: 38rem;
+  margin: 0.6rem 0 0;
+  max-width: 40rem;
+  font-weight: 600;
+  font-size: 0.975rem;
 }
 
 h2 {
@@ -124,34 +134,7 @@ h3 {
   margin: 0 0 0.4rem;
 }
 
-/* Tabs */
-.tabs {
-  display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.5rem;
-}
-
-[role="tab"] {
-  font: 400 1rem/1.3 var(--sans);
-  color: var(--muted);
-  background: none;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
-  padding: 0.6rem 0.9rem 0.5rem;
-  margin-bottom: -1px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-[role="tab"][aria-selected="true"] {
-  color: var(--ink);
-  border-bottom-color: var(--stamp);
-  font-weight: 600;
-}
-
-/* Buttons (tabs and words in the pasted text have their own styles) */
+/* Buttons (words in the converted text have their own style) */
 .button,
 .button-like,
 .secondary {
@@ -186,16 +169,125 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/*
+ * The converter: the page's main moment. Old-font text on the left, raw and
+ * monospaced as the file holds it; on the right, the same text as Georgian.
+ */
+.converter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sheet);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.pane-in {
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+}
+
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.pane-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.pane-in textarea {
+  flex: 1;
+  min-height: 11rem;
+  width: 100%;
+  font: 400 1.05rem/1.65 var(--mono);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  resize: vertical;
+}
+
+.pane-in textarea:focus-visible {
+  outline-offset: 6px;
+}
+
+.pane-text {
+  flex: 1;
+  min-height: 11rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  font: 400 1.2rem/1.6 var(--serif);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pane-text:empty::before {
+  content: attr(data-empty);
+  color: var(--muted);
+}
+
+.copy {
+  font: 600 0.875rem/1 var(--sans);
+  color: var(--stamp);
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.copy:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.converter-hint {
+  margin: 0.75rem 0 0;
+  max-width: 44rem;
+}
+
+/* Files */
+.files {
+  margin-top: 3.5rem;
+}
+
+.files > h2 {
+  margin-bottom: 1rem;
+}
+
 /* File drop */
 .drop {
   display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  padding: 2rem 1.5rem;
+  justify-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 2.75rem 1.5rem;
   background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+  border: 1.5px dashed var(--rule);
+  border-radius: 10px;
   cursor: pointer;
+}
+
+.drop:hover {
+  border-color: var(--stamp);
+}
+
+.drop-note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: 30rem;
 }
 
 .drop input {
@@ -216,7 +308,7 @@ button:disabled {
 }
 
 .drop-title {
-  font: 600 1.2rem/1.3 var(--serif);
+  font: 600 1.35rem/1.3 var(--serif);
 }
 
 .drop-or {
@@ -345,66 +437,34 @@ details p {
   margin: 1.5rem 0 0.5rem;
 }
 
-.changed {
-  background: var(--stamp-tint);
-  border-radius: 2px;
-}
-
-/* Pasted text: words that can be switched */
+/* Converted words: a dotted stamp-violet underline, calmer than a box when almost everything changed. */
 .word {
   font: inherit;
   color: inherit;
   background: none;
   border: 0;
   padding: 0;
-  border-radius: 2px;
+  display: inline;
+  overflow-wrap: normal;
   cursor: pointer;
 }
 
-.word.changed {
-  background: var(--stamp-tint);
+.changed {
+  text-decoration: underline dotted var(--stamp) 1.5px;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
 }
 
 .word:hover {
-  outline: 1px solid var(--stamp);
+  background: var(--stamp-tint);
+  border-radius: 2px;
 }
 
-#text-output {
-  white-space: pre-wrap;
-}
 
-.field-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
 
-textarea {
-  width: 100%;
-  font: 400 1rem/1.5 var(--mono);
-  color: var(--ink);
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 0.8rem 1rem;
-  resize: vertical;
-}
 
-#text-result {
-  margin-top: 2rem;
-}
 
-.text-head {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.25rem;
-}
 
-.text-head h2 {
-  margin: 0;
-}
 
 footer {
   margin-top: 4rem;
@@ -416,6 +476,20 @@ footer {
 
 footer a {
   color: var(--stamp);
+}
+
+@media (max-width: 44rem) {
+  .converter {
+    grid-template-columns: 1fr;
+  }
+  .pane-in {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pane-in textarea,
+  .pane-text {
+    min-height: 7rem;
+  }
 }
 
 @media (max-width: 34rem) {

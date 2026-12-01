@@ -31,27 +31,6 @@ function ask(req: Unsent, transfer: Transferable[] = []): Promise<Response> {
   });
 }
 
-// ---------------------------------------------------------------- tabs
-
-const tabs = [$("tab-file"), $("tab-text")];
-function select(tab: HTMLElement): void {
-  for (const t of tabs) {
-    const on = t === tab;
-    t.setAttribute("aria-selected", String(on));
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute("aria-controls")!).hidden = !on;
-  }
-}
-for (const t of tabs) {
-  t.addEventListener("click", () => select(t));
-  t.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const next = tabs[(tabs.indexOf(t) + 1) % tabs.length]!;
-    select(next);
-    next.focus();
-  });
-}
-
 // ---------------------------------------------------------------- files
 
 const drop = $("drop");
@@ -178,7 +157,6 @@ drop.addEventListener("drop", (e) => {
 const textInput = $<HTMLTextAreaElement>("text-input");
 const textOutput = $("text-output");
 const copy = $<HTMLButtonElement>("copy");
-const textResult = $("text-result");
 let pieces: Piece[] = [];
 let latest = 0;
 
@@ -197,7 +175,7 @@ function renderPieces(): void {
     b.title = p.table ? `დაბრუნება: ${p.original}` : "გადაყვანა";
     textOutput.append(b);
   });
-  textResult.hidden = !pieces.some((p) => p.text.trim());
+  copy.disabled = !pieces.some((p) => p.text.trim());
 }
 
 textOutput.addEventListener("click", (e) => {
@@ -213,20 +191,31 @@ textOutput.addEventListener("click", (e) => {
   textOutput.querySelector<HTMLButtonElement>(`button[data-index="${b.dataset.index}"]`)?.focus();
 });
 
+async function convertText(): Promise<void> {
+  const id = ++latest;
+  const r = await ask({ type: "text", text: textInput.value });
+  if (id !== latest || r.type !== "text") return; // a newer edit is on its way
+  pieces = r.pieces;
+  renderPieces();
+}
+
 let timer: number | undefined;
 textInput.addEventListener("input", () => {
   clearTimeout(timer);
-  timer = window.setTimeout(async () => {
-    const id = ++latest;
-    const r = await ask({ type: "text", text: textInput.value });
-    if (id !== latest || r.type !== "text") return; // a newer edit is on its way
-    pieces = r.pieces;
-    renderPieces();
-  }, 200);
+  timer = window.setTimeout(convertText, 150);
 });
+
+// The box starts with an example; the first click selects it, so pasting replaces it.
+let example = true;
+textInput.addEventListener("focus", () => {
+  if (example) textInput.select();
+  example = false;
+});
+
+void convertText(); // the example, so its words can be clicked like any others
 
 copy.addEventListener("click", async () => {
   await navigator.clipboard.writeText(pieces.map((p) => p.text).join(""));
   copy.textContent = "დაკოპირდა";
-  setTimeout(() => (copy.textContent = "ტექსტის კოპირება"), 2000);
+  setTimeout(() => (copy.textContent = "კოპირება"), 2000);
 });
