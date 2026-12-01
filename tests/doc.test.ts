@@ -5,7 +5,7 @@
  */
 
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { readDoc } from "../src/doc/read.ts";
 import { readDocument } from "../src/read.ts";
 
@@ -18,7 +18,11 @@ const charsByFont = (doc: ReturnType<typeof readDoc>) => {
 };
 
 describe.skipIf(!existsSync(ORTHODONTICS))("readDoc on samples/", () => {
-  const doc = readDoc(new Uint8Array(readFileSync(ORTHODONTICS)));
+  // Read in beforeAll: a skipped describe's body still runs while tests are collected.
+  let doc: ReturnType<typeof readDoc>;
+  beforeAll(() => {
+    doc = readDoc(new Uint8Array(readFileSync(ORTHODONTICS)));
+  });
 
   it("finds the fonts of each run", () => {
     expect(charsByFont(doc)).toMatchObject({ AcadNusx: 19853, "Times New Roman": 1993, Sylfaen: 76 });

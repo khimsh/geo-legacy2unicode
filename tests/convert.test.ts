@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { convertFile } from "../src/convert.ts";
 import { convertDocx } from "../src/docx/convert.ts";
 import { readDocx } from "../src/docx/read.ts";
@@ -108,7 +108,11 @@ describe("convertDocx", () => {
 const SAMPLE_DOC = "samples/20250320030018-ორთოდონტია.doc";
 
 describe.skipIf(!existsSync(SAMPLE_DOC))("convertFile on a .doc", () => {
-  const r = convertFile(new Uint8Array(readFileSync(SAMPLE_DOC)));
+  // Read in beforeAll: a skipped describe's body still runs while tests are collected.
+  let r: ReturnType<typeof convertFile>;
+  beforeAll(() => {
+    r = convertFile(new Uint8Array(readFileSync(SAMPLE_DOC)));
+  });
 
   it("writes a .docx with the converted text and the Latin text in its own font", () => {
     expect(r.format).toBe("doc");
