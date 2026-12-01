@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/ui/style.css"
+        ],
+        "createdAt": "2026-12-01T18:19:11.903Z",
+        "reason": "Claude: flagged rule is the tab underline ([role=tab] border-bottom), which sets border-radius: 0, so nothing is rounded"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T18:23:07.232Z",
+        "reason": "Claude: sizes live in src/ui/style.css (loaded via JS, invisible to the HTML scan): body 1rem, h2 1.3rem, h1 up to 2.9rem, so every step is at least 1.3x"
+      }
+    ]
+  }
+}

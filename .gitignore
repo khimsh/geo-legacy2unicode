@@ -34,3 +34,6 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 *.swp
+
+# Impeccable design plugin's per-session cache (config.json is kept)
+.impeccable/hook.cache.json
