@@ -106,11 +106,11 @@ h1 {
   font-family: var(--serif);
 }
 
+/* The promise people need before uploading an official document: plain, set apart by weight, not decoration. */
 .privacy {
   margin: 0;
-  padding: 0.25rem 0 0.25rem 1rem;
-  border-left: 3px solid var(--stamp);
   max-width: 40rem;
+  font-weight: 600;
 }
 
 h2 {
@@ -265,7 +265,7 @@ details p {
 .warning {
   background: var(--warn-tint);
   color: var(--ink);
-  border-left: 3px solid var(--warn);
+  border-radius: 6px;
   padding: 0.6rem 0.9rem;
 }
 
