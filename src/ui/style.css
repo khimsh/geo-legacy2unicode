@@ -80,9 +80,27 @@ footer {
   white-space: nowrap;
 }
 
-/* The title, first as it looks without the old font, then as it should. */
+/* The title, first as it looks without the old font, then as it should: a centered before/after pair. */
 .masthead {
-  padding: 3rem 0 1.75rem;
+  padding: 3.25rem 0 2rem;
+  text-align: center;
+}
+
+.masthead-pair {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.masthead-arrow {
+  color: var(--stamp);
+}
+
+.masthead-copy {
+  max-width: 46rem;
+  margin: 1.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
 }
 
 .encoded {
@@ -95,7 +113,8 @@ footer {
 }
 
 h1 {
-  margin: 0.35rem 0 1.25rem;
+  margin: 0;
+  text-wrap: balance;
   font: 600 clamp(1.75rem, 5.5vw, 2.9rem) / 1.15 var(--serif);
   letter-spacing: -0.01em;
 }
@@ -103,8 +122,8 @@ h1 {
 .lede {
   margin: 0;
   font-size: 1.075rem;
-  max-width: 40rem;
   color: var(--muted);
+  text-wrap: balance;
 }
 
 .latin {
@@ -118,10 +137,10 @@ h1 {
 
 /* The promise people need before they hand over an official document. */
 .assurance {
-  margin: 0.6rem 0 0;
-  max-width: 40rem;
+  margin: 0.5rem 0 0;
   font-weight: 600;
   font-size: 0.975rem;
+  text-wrap: balance;
 }
 
 h2 {
@@ -253,6 +272,15 @@ button:disabled {
   cursor: default;
 }
 
+/* Pasted text, after the file drop. */
+.paste {
+  margin-top: 3.5rem;
+}
+
+.paste > h2 {
+  margin-bottom: 1rem;
+}
+
 .converter-hint {
   margin: 0.75rem 0 0;
   max-width: 44rem;
@@ -272,9 +300,9 @@ button:disabled {
   margin: 0;
 }
 
-/* Files */
+/* Files: the first thing under the masthead, since most people arrive with a document. */
 .files {
-  margin-top: 3.5rem;
+  margin-top: 0.75rem;
 }
 
 .files > h2 {
@@ -319,6 +347,50 @@ button:disabled {
 .drop.over {
   border-color: var(--stamp);
   background: var(--stamp-tint);
+}
+
+/* The drop zone's button: a raised key with an upload mark that lifts while the zone is hovered and settles when pressed. */
+.drop .button-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 1px 2px rgb(29 34 51 / 0.18),
+    0 6px 16px -6px color-mix(in srgb, var(--stamp) 70%, transparent);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drop:hover .button-like {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 2px 4px rgb(29 34 51 / 0.16),
+    0 10px 22px -8px color-mix(in srgb, var(--stamp) 75%, transparent);
+}
+
+.drop:active .button-like {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 1px 1px rgb(29 34 51 / 0.2);
+}
+
+.button-icon {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop .button-like {
+    transition: none;
+  }
+  .drop:hover .button-like,
+  .drop:active .button-like {
+    transform: none;
+  }
 }
 
 .drop-title {
@@ -475,17 +547,21 @@ details p {
 }
 
 
-
-
-
-
-
 footer {
   margin-top: 4rem;
   padding: 1.5rem 0 3rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.925rem;
+}
+
+/* Copyright and build date, set apart as the page's last line. */
+.colophon {
+  margin: 1.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
 
 footer a,
@@ -509,7 +585,7 @@ footer a,
 
 @media (max-width: 34rem) {
   .masthead {
-    padding: 1.75rem 0 1.25rem;
+    padding: 2rem 0 1.5rem;
   }
   .lede {
     font-size: 1rem;

@@ -27,46 +27,33 @@
   </head>
   <body>
     <header class="masthead">
-      <p class="encoded" aria-hidden="true">Zveli Sriftidan unikodSi</p>
-      <h1>ძველი შრიფტიდან უნიკოდში</h1>
-      <p class="lede">
-        AcadNusx-ში, LitNusx-ში და სხვა ძველ შრიფტებში აკრეფილი ტექსტი, რომელიც სხვა კომპიუტერზე ლათინური ასოებით ჩანს,
-        ჩვეულებრივ ქართულ ტექსტად.
-      </p>
-      <p class="assurance">
-        ყველაფერი თქვენს ბრაუზერში ხდება: ტექსტი და ფაილი არსად იგზავნება და არსად ინახება. ოფიციალური
-        დოკუმენტებისთვისაც უსაფრთხოა.
-      </p>
+      <div class="masthead-pair">
+        <p class="encoded" aria-hidden="true">Zveli Sriftidan unikodSi</p>
+        <svg class="masthead-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h1>ძველი შრიფტიდან უნიკოდში</h1>
+      </div>
+      <div class="masthead-copy">
+        <p class="lede">
+          AcadNusx-ში, LitNusx-ში და სხვა ძველ შრიფტებში აკრეფილი ტექსტი, რომელიც სხვა კომპიუტერზე ლათინური ასოებით ჩანს,
+          ჩვეულებრივ ქართულ ტექსტად.
+        </p>
+        <p class="assurance">
+          ყველაფერი თქვენს ბრაუზერში ხდება: ტექსტი და ფაილი არსად იგზავნება და არსად ინახება. ოფიციალური
+          დოკუმენტებისთვისაც უსაფრთხოა.
+        </p>
+      </div>
     </header>
 
     <main>
-      <section class="converter" aria-labelledby="converter-title">
-        <h2 id="converter-title" class="visually-hidden">ტექსტის გადაყვანა</h2>
-        <div class="pane pane-in">
-          <label for="text-input" class="pane-label">ძველი შრიფტით: ჩასვით ან აკრიფეთ</label>
-          <textarea id="text-input" spellcheck="false" autocomplete="off">sarezidento programa `infeqciuri sneulebebi~
-muxli 1. programis mizani _ eqimis momzadeba saqarTveloSi</textarea>
-        </div>
-        <div class="pane pane-out">
-          <div class="pane-head">
-            <span class="pane-label" id="text-output-label">უნიკოდში</span>
-            <button type="button" id="copy" class="copy">კოპირება</button>
-          </div>
-          <div id="text-output" class="pane-text" aria-live="polite" aria-labelledby="text-output-label" data-empty="აქ გამოჩნდება ქართული ტექსტი">სარეზიდენტო პროგრამა „ინფექციური სნეულებები“
-მუხლი 1. პროგრამის მიზანი – ექიმის მომზადება საქართველოში</div>
-        </div>
-      </section>
-      <p class="hint converter-hint">
-        შრიფტი ჩასმულ ტექსტში აღარ ჩანს, ამიტომ სიტყვა-სიტყვით ვარჩევთ, რა გადავიყვანოთ. თუ სიტყვა შეცდომით გადავიდა
-        ან გადასაყვანი დარჩა, დააწკაპუნეთ მასზე.
-      </p>
-
       <section class="files" aria-labelledby="files-title">
         <h2 id="files-title">Word-ის ფაილი</h2>
         <label class="drop" id="drop">
           <input type="file" id="file-input" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" />
           <span class="drop-title">ჩააგდეთ აქ .docx ან .doc ფაილი</span>
-          <span class="drop-or">ან <span class="button-like">აირჩიეთ ფაილი</span></span>
+          <span class="drop-or">
+            ან
+            <span class="button-like"><svg class="button-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 10.5V2.5M4.5 6 8 2.5 11.5 6M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>აირჩიეთ ფაილი</span></span>
+          </span>
           <span class="drop-note">
             იცვლება მხოლოდ ძველ შრიფტში აკრეფილი ტექსტი; ფორმატირება, ცხრილები და სურათები უცვლელი რჩება. ფაილი თქვენს
             კომპიუტერს არ ტოვებს.
@@ -123,6 +110,28 @@ muxli 1. programis mizani _ eqimis momzadeba saqarTveloSi</textarea>
         </div>
       </section>
 
+      <section class="paste" aria-labelledby="converter-title">
+        <h2 id="converter-title">ტექსტი</h2>
+        <div class="converter">
+          <div class="pane pane-in">
+            <label for="text-input" class="pane-label">ძველი შრიფტით: ჩასვით ან აკრიფეთ</label>
+            <textarea id="text-input" spellcheck="false" autocomplete="off">sarezidento programa `infeqciuri sneulebebi~
+muxli 1. programis mizani _ eqimis momzadeba saqarTveloSi</textarea>
+          </div>
+          <div class="pane pane-out">
+            <div class="pane-head">
+              <span class="pane-label" id="text-output-label">უნიკოდში</span>
+              <button type="button" id="copy" class="copy">კოპირება</button>
+            </div>
+            <div id="text-output" class="pane-text" aria-live="polite" aria-labelledby="text-output-label" data-empty="აქ გამოჩნდება ქართული ტექსტი">სარეზიდენტო პროგრამა „ინფექციური სნეულებები“
+მუხლი 1. პროგრამის მიზანი – ექიმის მომზადება საქართველოში</div>
+          </div>
+        </div>
+        <p class="hint converter-hint">
+          შრიფტი ჩასმულ ტექსტში აღარ ჩანს, ამიტომ სიტყვა-სიტყვით ვარჩევთ, რა გადავიყვანოთ. თუ სიტყვა შეცდომით გადავიდა
+          ან გადასაყვანი დარჩა, დააწკაპუნეთ მასზე.
+        </p>
+      </section>
 
       <section class="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">ხშირი კითხვები</h2>
@@ -166,6 +175,7 @@ muxli 1. programis mizani _ eqimis momzadeba saqarTveloSi</textarea>
         Converts text typed in legacy pre-Unicode Georgian fonts (AcadNusx, LitNusx, Grigolia and others) and Word
         documents to Unicode Georgian, entirely in your browser.
       </p>
+      <p class="colophon">© %COPYRIGHT_YEARS% <a href="https://github.com/khimsh">khimsh</a> · განახლდა <time datetime="%BUILD_DATE_ISO%">%BUILD_DATE%</time></p>
     </footer>
 
     <script type="module" src="/src/ui/main.ts"></script>

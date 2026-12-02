@@ -37,3 +37,6 @@ Thumbs.db
 
 # Impeccable design plugin's per-session cache (config.json is kept)
 .impeccable/hook.cache.json
+# Impeccable live mode's session state (its config.json is kept)
+.impeccable/live/*
+!.impeccable/live/config.json
